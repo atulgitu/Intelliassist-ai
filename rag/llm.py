@@ -32,8 +32,10 @@ def get_llm(temperature=0.2):
     if not key:
         return None
     from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model=DEFAULT_MODEL, google_api_key=key, temperature=temperature)
-
+            # max_retries=1 and timeout so an error shows on screen instead of hanging
+    return ChatGoogleGenerativeAI(model=DEFAULT_MODEL, google_api_key=key, temperature=temperature,
+                                  max_retries=1, timeout=40)
+       
 
 def ask_llm(llm, prompt):
     reply = llm.invoke(prompt)
